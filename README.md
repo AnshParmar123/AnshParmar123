@@ -56,4 +56,4 @@ I'm a student at **RAIT, DY Patil University**, building machine-learning system
   </picture>
 </p>
 
-<p align="center"><sub>Rebuilt every 6 hours from my real contribution graph.</sub></p>
+<p align="center"><sub><!-- snake-updated -->Rebuilt from my real contribution graph · checks every hour<!-- /snake-updated --></sub></p>

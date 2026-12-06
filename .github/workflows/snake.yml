@@ -2,9 +2,10 @@ name: Generate Snake Animation
 
 on:
   schedule:
-    - cron: "0 */6 * * *"   # every 6 hours
+    - cron: "5 * * * *"   # every hour, at :05 (UTC; fires every hour so IST needs no offset)
   push:
     branches: [main]
+    paths-ignore: [README.md]
   workflow_dispatch:
 
 permissions:
@@ -31,7 +32,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Only publish when the picture actually changed, so history stays clean and the
+      # "last updated" stamp is truthful.
+      - name: Detect changes
+        id: diff
+        run: |
+          git fetch --depth=1 origin output 2>/dev/null || true
+          changed=true
+          if git cat-file -e origin/output:github-snake.svg 2>/dev/null; then
+            if git show origin/output:github-snake.svg | cmp -s - dist/github-snake.svg \
+              && git show origin/output:github-snake-dark.svg | cmp -s - dist/github-snake-dark.svg; then
+              changed=false
+            fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
       - name: Publish generated files
+        if: steps.diff.outputs.changed == 'true'
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
@@ -41,11 +58,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # GitHub proxies README images through a cache that can hold an old picture for hours.
-      # Give the image URLs a fresh version on every run so the profile always shows the new snake.
-      - name: Bust the image cache in README
+      # GitHub proxies README images through a cache that can hold an old picture for hours,
+      # so a changed snake gets a fresh image URL plus an IST "last updated" stamp.
+      - name: Refresh README (cache-bust + IST timestamp)
+        if: steps.diff.outputs.changed == 'true'
         run: |
+          stamp=$(TZ=Asia/Kolkata date +"%d %b %Y, %I:%M %p IST")
           sed -i -E "s#(output/github-snake(-dark)?\.svg)(\?v=[A-Za-z0-9]+)?#\1?v=${GITHUB_RUN_ID}#g" README.md
+          sed -i -E "s#<!-- snake-updated -->.*<!-- /snake-updated -->#<!-- snake-updated -->Updated ${stamp} · checks every hour<!-- /snake-updated -->#" README.md
           if ! git diff --quiet README.md; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
