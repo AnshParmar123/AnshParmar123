@@ -2,26 +2,32 @@ name: Generate Snake Animation
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 */6 * * *"   # every 6 hours
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: snake
+  cancel-in-progress: true
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Generate snake animation
-        uses: Platane/snk@v3
+        uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-            dist/github-snake.gif
+            dist/github-snake.svg?color_snake=%23ff5ea8&color_dots=%23ebedf0,%23d9d3ff,%23b3a6ff,%237967ff,%234b3acc
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=%23d7ff3f&color_dots=%23161b22,%233b2f8f,%235b49d6,%237967ff,%23b3a6ff
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -30,6 +36,7 @@ jobs:
         with:
           target_branch: output
           build_dir: dist
+          keep_history: false
           commit_message: "chore: update snake animation"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
