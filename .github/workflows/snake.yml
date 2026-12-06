@@ -40,3 +40,16 @@ jobs:
           commit_message: "chore: update snake animation"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # GitHub proxies README images through a cache that can hold an old picture for hours.
+      # Give the image URLs a fresh version on every run so the profile always shows the new snake.
+      - name: Bust the image cache in README
+        run: |
+          sed -i -E "s#(output/github-snake(-dark)?\.svg)(\?v=[A-Za-z0-9]+)?#\1?v=${GITHUB_RUN_ID}#g" README.md
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "chore: refresh snake image cache"
+            git push origin HEAD:main
+          fi
