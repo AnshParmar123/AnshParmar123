@@ -21,6 +21,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Diagnose contribution data seen by the runner
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "== GraphQL via Actions token =="
+          gh api graphql -f query='{user(login:"${{ github.repository_owner }}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount date}}}}}}' --jq '.data.user.contributionsCollection.contributionCalendar | "total \(.totalContributions) active days \([.weeks[].contributionDays[] | select(.contributionCount>0)] | length)"'
+          echo "== public HTML =="
+          curl -sL "https://github.com/users/${{ github.repository_owner }}/contributions" | grep -o 'data-level="[1-4]"' | wc -l
+
       - name: Generate snake animation
         uses: Platane/snk/svg-only@v3
         with:
