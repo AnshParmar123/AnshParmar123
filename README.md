@@ -50,10 +50,10 @@ I'm a student at **RAIT, DY Patil University**, building machine-learning system
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnshParmar123/AnshParmar123/output/github-snake-dark.svg?v=47965812580" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnshParmar123/AnshParmar123/output/github-snake.svg?v=47965812580" />
-    <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/AnshParmar123/AnshParmar123/output/github-snake.svg?v=47965812580" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AnshParmar123/AnshParmar123/output/github-snake-dark.svg?v=48192260772" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AnshParmar123/AnshParmar123/output/github-snake.svg?v=48192260772" />
+    <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/AnshParmar123/AnshParmar123/output/github-snake.svg?v=48192260772" />
   </picture>
 </p>
 
-<p align="center"><sub><!-- snake-updated -->Updated 08 Dec 2026, 07:19 AM IST · checks every hour<!-- /snake-updated --></sub></p>
+<p align="center"><sub><!-- snake-updated -->Updated 09 Dec 2026, 05:32 AM IST · checks every hour<!-- /snake-updated --></sub></p>
