@@ -17,7 +17,7 @@
 I'm an AI and ML student at **RAIT, DY Patil University**. I build systems that have to work outside a notebook: warning a lending
 protocol before a liquidation cascade, talking a customer through an order in Hinglish, or counting push-ups through a webcam.
 
-I also say where they fall short. Each project's README includes its limits, and results that looked too good are explained.
+I also say where they fall short. Most of the READMEs list the project's limits, and results that looked too good are explained.
 
 **I'm looking for an AI/ML internship** with a team I can learn from.
 
