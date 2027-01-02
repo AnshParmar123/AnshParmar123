@@ -14,18 +14,32 @@
 
 ## About
 
-I'm a student at **RAIT, DY Patil University**, building machine-learning systems that meet real-world consequences: from warning a lending protocol minutes before a liquidation cascade, to counting reps with a webcam. I'm looking for **AI/ML internships** where I can build and learn from a strong team.
+I'm an AI and ML student at **RAIT, DY Patil University**. I build systems that have to work outside a notebook: warning a lending
+protocol before a liquidation cascade, talking a customer through an order in Hinglish, or counting push-ups through a webcam.
 
-## Featured work
+I also say where they fall short. Each project's README includes its limits, and results that looked too good are explained.
 
-| Project | What it does |
+**I'm looking for an AI/ML internship** with a team I can learn from.
+
+## Start here
+
+| Project | What it does | Worth knowing |
+| --- | --- | --- |
+| [**CascadeSignal**](https://github.com/AnshParmar123/CascadeSignal) | Early warning for liquidation cascades on Aave v2 and v3 | Caught **98 of 98** major cascades on v2 and **45 of 45** on v3 in walk-forward tests, with 0.14 to 0.18 false alarms a week |
+| [**Aria**](https://github.com/AnshParmar123/aria-voice-agent) ([live](https://aria-voice-agent-six.vercel.app)) | A voice support agent you can talk to in English, Hindi or Hinglish | Business rules are enforced in code, so the model can't talk its way past them |
+| [**AnomalyBoost**](https://github.com/AnshParmar123/AnomalyBoost-Fraud-Detection) | Finds card fraud with an autoencoder and XGBoost | Caught 81 of 98 frauds with 9 false alarms in 56,962 transactions |
+| [**SupportTriage AI**](https://github.com/AnshParmar123/supporttriage-ai) | Sorts airline support messages and decides when a person must step in | 85.7% macro F1, and a clear account of why it still needs a person |
+
+## More work
+
+| Project | In one line |
 | --- | --- |
-| [**CascadeSignal**](https://github.com/AnshParmar123/CascadeSignal) | Hawkes-process early-warning system for liquidation cascades on Aave v2/v3. Caught **100%** of major cascades (98/98 on v2, 45/45 on v3) in walk-forward evaluation, with 0.14–0.18 false alarms per week out-of-sample. |
-| [**AnomalyBoost**](https://github.com/AnshParmar123/AnomalyBoost-Fraud-Detection) | Credit-card fraud detection: autoencoder anomaly scores fused with engineered features into XGBoost, with SHAP explainability and a Streamlit dashboard. |
-| [**InsightX**](https://github.com/AnshParmar123/insight-x) | AI complaint analyzer that classifies, summarizes and extracts insights from customer feedback (LangChain, Llama 3, Streamlit). |
-| [**FocusGuard**](https://github.com/AnshParmar123/FocusGuard) | Browser-based phone detector that spots phones in real time and triggers an alert. |
-| [**RepForge**](https://github.com/AnshParmar123/RepForge) | Real-time push-up counter using OpenCV and MediaPipe pose tracking. |
-| [**3DOTS Creative Solutions**](https://github.com/AnshParmar123/3-dots-creative-solutions) | Production website for a creative agency (Astro, TypeScript, Playwright-tested) plus an n8n lead-intake automation. |
+| [**3DOTS Creative Solutions**](https://github.com/AnshParmar123/3-dots-creative-solutions) ([live](https://3dotscreativesolutions.in)) | Client website for a Mumbai creative agency, in Astro |
+| [**FocusGuard**](https://github.com/AnshParmar123/FocusGuard) ([live](https://focus-guard-flame.vercel.app)) | Sounds a siren when you pick up your phone. Video stays in your browser |
+| [**Bias audit of a face generator**](https://github.com/AnshParmar123/synthetic-persona-bias-auditing-dcgan) | Trained on 42% male faces, it produced faces judged 91% male |
+| [**Delhi air quality**](https://github.com/AnshParmar123/air-quality-forecasting) | Next-hour PM2.5 with less than half the error of a simple guess |
+| [**InsightX**](https://github.com/AnshParmar123/insight-x) | Finds the worst product and store in a pile of complaints, using a local Llama 3 |
+| [**RepForge**](https://github.com/AnshParmar123/RepForge) | Counts push-ups through a webcam |
 
 ## Toolbox
 
